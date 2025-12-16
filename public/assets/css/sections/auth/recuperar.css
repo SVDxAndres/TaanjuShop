@@ -1,0 +1,168 @@
+/* public/assets/css/sections/auth/recuperar.css */
+
+/* --- Hereda estilos base de forms.css --- */
+
+/* Tarjeta */
+.auth-card {
+  background: var(--bg-card);
+  width: 100%;
+  max-width: 420px;
+  padding: 2.5rem;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-light);
+  position: relative;
+  z-index: 10;
+}
+
+/* Animación Entrada */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-in-up {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+/* Animación Error */
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+.shake {
+  animation: shake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* Header & Footer */
+.auth-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.auth-logo {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+.auth-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 0.5rem;
+}
+.auth-subtitle {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+.auth-footer {
+  margin-top: 2rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-light);
+}
+.link-highlight {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* Inputs & Iconos */
+.input-wrapper {
+  position: relative;
+  transition: transform 0.2s ease;
+}
+.input-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-light);
+  font-size: 1.1rem;
+  pointer-events: none;
+}
+.form-control.has-icon {
+  padding-left: 2.8rem;
+}
+.form-control.has-action {
+  padding-right: 2.8rem;
+}
+
+/* Estados Validación */
+.input-wrapper.is-valid .form-control {
+  border-color: var(--color-success);
+  background-color: rgba(16, 185, 129, 0.02);
+}
+.input-wrapper.is-invalid .form-control {
+  border-color: var(--color-error);
+  background-color: rgba(239, 68, 68, 0.02);
+}
+.form-control:focus + .input-icon {
+  color: var(--color-primary);
+}
+
+/* Toggle Password */
+.toggle-password {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--text-light);
+  font-size: 1.2rem;
+  display: flex;
+  transition: color 0.2s ease;
+  z-index: 2;
+}
+.toggle-password:hover {
+  color: var(--color-primary);
+}
+
+/* Fuerza Password */
+.password-strength {
+  height: 4px;
+  background: #e2e8f0;
+  margin-top: 0.5rem;
+  border-radius: 2px;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.password-strength.active {
+  opacity: 1;
+}
+.strength-bar {
+  height: 100%;
+  width: 0;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+/* Match Message */
+.match-message {
+  font-size: 0.8rem;
+  margin-top: 0.25rem;
+  display: block;
+  height: 1rem;
+}
+.match-success {
+  color: var(--color-success);
+}
+.match-error {
+  color: var(--color-error);
+}

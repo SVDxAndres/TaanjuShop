@@ -1,0 +1,245 @@
+/* =========================================
+   ESTILOS DEL CATÁLOGO DE PRODUCTOS
+   ========================================= */
+
+/* 1. Contenedor Principal */
+.catalog-container {
+  max_width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.catalog-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.catalog-header h1 {
+  font-size: 2.5rem;
+  color: #2d3436;
+  margin-bottom: 10px;
+}
+
+.catalog-header p {
+  color: #636e72;
+  font-size: 1.1rem;
+}
+
+/* 2. Rejilla de Productos (Grid) */
+.product-grid {
+  display: grid;
+  /* Crea columnas automáticas de mínimo 280px */
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+  padding-bottom: 40px;
+}
+
+/* 3. Tarjeta de Producto */
+.product-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden; /* Mantiene el contenido dentro de los bordes redondeados */
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* 4. Área de Imagen (La corrección del descuadre) */
+.image-wrapper {
+  width: 100%;
+  height: 300px; /* ALTURA FIJA: Crucial para uniformidad */
+  position: relative;
+  background-color: #f8f9fa;
+  overflow: hidden;
+  display: block;
+}
+
+/* La imagen dentro del wrapper */
+.image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Recorta los bordes para llenar el espacio sin deformar */
+  object-position: center;
+  transition: transform 0.5s ease;
+}
+
+/* Efecto Zoom al pasar el mouse */
+.product-card:hover .image-wrapper img {
+  transform: scale(1.1);
+}
+
+/* 5. Etiquetas (Badges) */
+.badges-container {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.badge {
+  padding: 5px 10px;
+  border-radius: 4px;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.badge-discount {
+  background: #ff4757;
+}
+.badge-new {
+  background: #2ed573;
+}
+.badge-sold-out {
+  background: #57606f;
+}
+
+/* 6. Botones de Acción Flotantes */
+.producto-acciones {
+  position: absolute;
+  bottom: -60px; /* Oculto inicialmente */
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  padding: 15px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+  transition: bottom 0.3s ease;
+  z-index: 10;
+}
+
+.product-card:hover .producto-acciones {
+  bottom: 0; /* Sube al hacer hover */
+}
+
+.btn-accion {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: white;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #333;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s, background 0.2s, color 0.2s;
+  text-decoration: none;
+  font-size: 1.2rem;
+}
+
+.btn-accion:hover {
+  background: #6c5ce7; /* Color principal */
+  color: white;
+  transform: scale(1.15);
+}
+
+/* 7. Información del Producto */
+.product-info {
+  padding: 20px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.category-tag {
+  font-size: 0.8rem;
+  color: #b2bec3;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.product-title {
+  margin: 0 0 10px 0;
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+
+.product-title a {
+  text-decoration: none;
+  color: #2d3436;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.product-title a:hover {
+  color: #6c5ce7;
+}
+
+/* 8. Precios */
+.price-box {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+}
+
+.price-current {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #2d3436;
+}
+
+.price-old {
+  text-decoration: line-through;
+  color: #b2bec3;
+  font-size: 0.9rem;
+  margin-right: 10px;
+}
+
+.price-offer {
+  color: #ff4757;
+}
+
+.price-unavailable {
+  color: #636e72;
+  font-style: italic;
+}
+
+/* 9. Modal (Vista Rápida) */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  max-width: 600px;
+  width: 90%;
+  position: relative;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.modal-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #636e72;
+  line-height: 1;
+}

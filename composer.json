@@ -1,0 +1,13 @@
+{
+"name": "taanju/taanjushop",
+"description": "Plataforma de e-commerce TaanjuShop",
+"type": "project",
+"autoload": {
+    "psr-4": {
+    "TaanjuShop\\": "."
+    }
+},
+    "require": {
+        "phpmailer/phpmailer": "^7.0"
+    }
+}

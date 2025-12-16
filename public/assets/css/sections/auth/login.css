@@ -1,0 +1,217 @@
+/* public/assets/css/sections/auth/login.css */
+
+/* Animación de entrada */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+/* Tarjeta Auth (Glassmorphism sutil si el fondo fuera de color, aquí Clean Card) */
+.auth-card {
+  background: var(--bg-card);
+  width: 100%;
+  max-width: 420px;
+  padding: 2.5rem;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-light);
+}
+
+/* Header */
+.auth-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.auth-logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.auth-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 0.5rem;
+}
+
+.auth-subtitle {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* Input con Iconos */
+.input-wrapper {
+  position: relative;
+}
+
+.input-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-light);
+  font-size: 1.1rem;
+  pointer-events: none;
+}
+
+.form-control.has-icon {
+  padding-left: 2.8rem; /* Espacio para el icono */
+}
+
+/* Links pequeños */
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.link-sm {
+  font-size: 0.85rem;
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.link-sm:hover {
+  text-decoration: underline;
+}
+
+/* Footer */
+.auth-footer {
+  margin-top: 2rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.link-highlight {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* Alerta simple (Componente temporal) */
+.alert {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.alert-error {
+  background-color: #fef2f2;
+  color: var(--color-error);
+  border: 1px solid #fee2e2;
+}
+/* --- Añadidos Parte 2 --- */
+
+/* Validaciones Visuales */
+.input-wrapper {
+  transition: transform 0.2s ease;
+}
+
+/* Borde verde sutil al ser válido */
+.input-wrapper.is-valid .form-control {
+  border-color: var(--color-success);
+  background-color: rgba(16, 185, 129, 0.02); /* Success muy suave */
+}
+
+/* Borde rojo y shake al ser inválido */
+.input-wrapper.is-invalid .form-control {
+  border-color: var(--color-error);
+  background-color: rgba(239, 68, 68, 0.02); /* Error muy suave */
+}
+
+.input-wrapper.is-invalid .input-icon {
+  color: var(--color-error);
+}
+
+/* Animación Shake (Error de formulario) */
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+.shake {
+  animation: shake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* Ajuste de z-index para el fondo */
+#tsparticles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0; /* Detrás de todo */
+  pointer-events: none; /* Permitir clicks aunque esté encima (por si acaso) */
+}
+
+/* Microinteracción en Inputs al enfocar */
+.form-control:focus + .input-icon,
+.form-control:not(:placeholder-shown) + .input-icon {
+  color: var(--color-primary); /* El icono se ilumina */
+}
+/* --- Toggle Password (El Ojo) --- */
+
+/* Espacio extra a la derecha del input para que el texto no toque el ojo */
+.form-control.has-action {
+  padding-right: 2.8rem;
+}
+
+/* Estilo del botón del ojo */
+.toggle-password {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--text-light);
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+  z-index: 2; /* Por encima del input */
+}
+
+.toggle-password:hover {
+  color: var(--color-primary);
+}
+
+.toggle-password:focus {
+  outline: none;
+  color: var(--color-primary);
+}

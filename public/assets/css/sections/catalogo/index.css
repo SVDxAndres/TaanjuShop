@@ -1,0 +1,353 @@
+/* --- CONFIGURACIÓN BASE --- */
+.catalog-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+  animation: fadeIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Header con texto degradado */
+.catalog-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+.gradient-text {
+  font-size: 3rem;
+  font-weight: 800;
+  background: linear-gradient(
+    135deg,
+    var(--color-primary) 0%,
+    #a855f7 100%
+  ); /* Ajusta el segundo color a tu gusto */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.5rem;
+  letter-spacing: -1px;
+}
+.catalog-header p {
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* --- GRID SYSTEM MASONRY-STYLE --- */
+.product-grid {
+  display: grid;
+  /* Columnas responsive automáticas, mínimo 280px */
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2.5rem;
+}
+
+/* --- TARJETA DE PRODUCTO --- */
+.product-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-xl);
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  /* Borde sutil transparente */
+  border: 1px solid transparent;
+}
+
+/* Efecto Levitación al Hover */
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08); /* Sombra suave y difusa */
+  border-color: rgba(
+    var(--color-primary-rgb),
+    0.2
+  ); /* Borde sutil del color primario */
+}
+
+/* --- ÁREA DE IMAGEN --- */
+.image-wrapper {
+  position: relative;
+  width: 100%;
+  padding-top: 100%; /* Ratio 1:1 (Cuadrado perfecto) */
+  background: #f9fafb; /* Fondo gris muy claro para productos */
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.img-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.img-main,
+.img-hover {
+  width: 90%; /* Un poco de margen interno */
+  height: 90%;
+  object-fit: contain;
+  transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.2, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+/* Transición de Imágenes */
+.img-hover {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1.1); /* Empieza un poco grande */
+  opacity: 0;
+}
+
+.product-card:hover .img-hover {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1); /* Se acomoda */
+}
+.product-card:hover .img-main {
+  opacity: 0;
+  transform: scale(0.9); /* Se achica un poco al irse */
+}
+
+/* --- BADGES (Etiquetas) --- */
+.badges-container {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 10;
+}
+
+.badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 20px;
+  color: white;
+  backdrop-filter: blur(4px); /* Efecto Glass */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.badge-new {
+  background: rgba(59, 130, 246, 0.9);
+} /* Azul */
+.badge-discount {
+  background: rgba(239, 68, 68, 0.9);
+} /* Rojo */
+.badge-sold-out {
+  background: rgba(75, 85, 99, 0.9);
+} /* Gris oscuro */
+
+/* --- BOTONES DE ACCIÓN RÁPIDA --- */
+.quick-actions {
+  position: absolute;
+  bottom: 15px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  z-index: 20;
+  pointer-events: none; /* Para no bloquear clics cuando están ocultos */
+}
+
+.action-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: white;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+
+  /* Estado inicial: Ocultos y desplazados abajo */
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.3s cubic-bezier(0.3, 0, 0.2, 1);
+  pointer-events: auto; /* Reactivar clics */
+}
+
+/* Animación en cascada al hacer hover */
+.product-card:hover .action-btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+.product-card:hover .btn-quick-view {
+  transition-delay: 0.05s;
+}
+.product-card:hover .btn-details {
+  transition-delay: 0.1s;
+}
+
+.action-btn:hover {
+  background: var(--color-primary);
+  color: white;
+  transform: translateY(-3px); /* Pequeño salto al tocar */
+}
+
+/* --- INFO DEL PRODUCTO --- */
+.product-info {
+  padding: 0.5rem 0.5rem 1rem;
+}
+
+.category-tag {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.3rem;
+}
+
+.product-title {
+  font-size: 1.1rem;
+  margin: 0 0 0.8rem;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.product-title a {
+  text-decoration: none;
+  color: var(--text-main);
+  transition: color 0.2s;
+}
+.product-title a:hover {
+  color: var(--color-primary);
+}
+
+/* Precios */
+.price-box {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.price-current {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+.price-offer {
+  color: #ef4444; /* Rojo oferta */
+}
+.price-old {
+  text-decoration: line-through;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-right: 8px;
+}
+.price-stack {
+  display: flex;
+  align-items: baseline;
+}
+.price-unavailable {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* --- PAGINACIÓN --- */
+.pagination-container {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 4rem;
+}
+.page-link {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--bg-card);
+  color: var(--text-main);
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.2s;
+  border: 1px solid var(--border-light);
+}
+.page-link.active {
+  background: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+  box-shadow: 0 4px 10px rgba(var(--color-primary-rgb), 0.3);
+}
+.page-link:hover:not(.active) {
+  background: var(--bg-input);
+  transform: translateY(-2px);
+}
+
+/* --- ANIMACIONES --- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --- MODAL BASICO (Estilos) --- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(5px);
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.modal-overlay.active {
+  display: flex;
+  opacity: 1;
+}
+.modal-content {
+  background: white;
+  padding: 2rem;
+  border-radius: var(--radius-lg);
+  position: relative;
+  max-width: 500px;
+  width: 90%;
+}
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+.loader-spinner {
+  font-size: 1.5rem;
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.loader-spinner i {
+  animation: spin 1s linear infinite;
+}

@@ -1,0 +1,21 @@
+<IfModule mod_rewrite.c>
+    # 1. Activar el motor de reescritura
+    RewriteEngine On
+
+    # 2. Definir la base (opcional, pero ayuda en subcarpetas como /TaanjuShop)
+    # Si tu proyecto da errores 500 o 404 extraños, intenta descomentar la siguiente línea:
+    # RewriteBase /TaanjuShop/public/
+
+    # 3. Seguridad: Desactivar el listado de directorios (Evita que vean tus archivos si no hay index)
+    Options -Indexes
+
+    # 4. Excepciones: Si el archivo (imagen, css, js) o directorio REALMENTE existe, sírvelo directamente.
+    # No queremos pasar una imagen JPG por el index.php.
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # 5. Regla Maestra: Todo lo demás, mándalo a index.php
+    # [QSA] = Query String Append (mantiene los ?id=1&filtro=rojo)
+    # [L]   = Last (detiene el procesamiento de reglas aquí)
+    RewriteRule ^(.*)$ index.php [QSA,L]
+</IfModule>

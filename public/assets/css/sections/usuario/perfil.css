@@ -1,0 +1,151 @@
+/* public/assets/css/sections/usuario/perfil.css */
+
+.profile-container {
+  max-width: 700px;
+  margin: 0 auto;
+  animation: fadeUp 0.5s ease-out;
+}
+
+.profile-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-light);
+  padding: 2.5rem;
+}
+
+/* Header con Avatar */
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.profile-avatar {
+  width: 80px;
+  height: 80px;
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  font-size: 2rem;
+  font-weight: 700;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.profile-info h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 0.25rem;
+}
+
+.profile-info p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* Formulario */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+@media (max-width: 600px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Input Readonly (Email) */
+.form-control:read-only {
+  background-color: var(--bg-body);
+  color: var(--text-muted);
+  cursor: not-allowed;
+  border-color: transparent;
+}
+
+/* Animaciones */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Botones de Acción */
+.form-actions {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.btn-cancel {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border-light);
+}
+
+.btn-cancel:hover {
+  background: var(--bg-input);
+  color: var(--text-main);
+}
+
+/* 1. Animación de Botón (Shake) */
+@keyframes btn-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+  75% {
+    transform: translateX(-5px);
+  }
+}
+
+.btn-shake {
+  animation: btn-shake 0.4s ease-in-out;
+  background-color: var(
+    --color-error
+  ) !important; /* Feedback visual rojo temporal */
+  border-color: var(--color-error) !important;
+}
+
+/* 2. Barra de Fuerza de Contraseña */
+.password-strength {
+  height: 4px;
+  background: var(--bg-input); /* Fondo gris claro */
+  margin-top: 0.5rem;
+  border-radius: 2px;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.password-strength.active {
+  opacity: 1;
+}
+
+.strength-bar {
+  height: 100%;
+  width: 0;
+  background-color: var(--color-error); /* Color inicial */
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
